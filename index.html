@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Мои привычки">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Мои привычки — Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">ВАШ ЕЖЕДНЕВНЫЙ РИТМ</p>
+        <h1>Мои привычки</h1>
+        <p class="date" id="current-date"></p>
+      </div>
+      <div class="header-actions">
+        <span class="connection-status" id="connection-status" aria-live="polite">● Онлайн</span>
+        <div class="header-mark" aria-hidden="true">✳</div>
+      </div>
+    </header>
+
+    <section class="progress-card" aria-labelledby="progress-title">
+      <div class="progress-top">
+        <div>
+          <p class="section-label" id="progress-title">Прогресс за сегодня</p>
+          <p class="progress-count"><span id="completed-count">0</span> <span class="muted">из</span> <span id="total-count">0</span></p>
+        </div>
+        <span class="progress-percent" id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track" id="progress-track" role="progressbar"
+           aria-label="Выполненные привычки за сегодня" aria-valuemin="0"
+           aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="progress-caption" id="progress-caption">Маленькие шаги складываются в большие результаты.</p>
+    </section>
+
+    <section class="habits-section" aria-labelledby="habits-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">ВАШ СПИСОК</p>
+          <h2 id="habits-title">На сегодня</h2>
+        </div>
+        <button class="add-button" id="add-habit-button" type="button">
+          <span aria-hidden="true">＋</span> Добавить
+        </button>
+      </div>
+
+      <form class="add-form" id="add-habit-form" hidden>
+        <label class="sr-only" for="habit-input">Название привычки</label>
+        <input id="habit-input" name="habit" type="text" maxlength="60"
+               placeholder="Например, прочитать 10 страниц" autocomplete="off" required>
+        <button class="save-button" type="submit">Сохранить</button>
+        <button class="cancel-button" id="cancel-add-button" type="button" aria-label="Отмена">✕</button>
+      </form>
+
+      <ul class="habit-list" id="habit-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">☀</span>
+        <h3>Начните с одной привычки</h3>
+        <p>Добавьте небольшое действие, которое хотите повторять каждый день.</p>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-labelledby="stats-title">
+      <div class="section-heading stats-heading">
+        <div>
+          <p class="section-label">ВАШИ РЕЗУЛЬТАТЫ</p>
+          <h2 id="stats-title">Статистика</h2>
+        </div>
+        <span class="period-label">Последние 7 дней</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Выполнено за неделю</span>
+          <strong class="stat-value" id="week-completed">0</strong>
+          <span class="stat-note">отметок привычек</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Средний прогресс</span>
+          <strong class="stat-value" id="week-rate">0%</strong>
+          <span class="stat-note">в день за неделю</span>
+        </article>
+      </div>
+
+      <article class="chart-card">
+        <div class="chart-card-heading">
+          <div>
+            <h3>Активность по дням</h3>
+            <p>Сколько привычек выполнено каждый день</p>
+          </div>
+          <span class="chart-legend"><i></i> Выполнено</span>
+        </div>
+        <div class="weekly-chart" id="weekly-chart" role="img" aria-label="График выполненных привычек за последние семь дней"></div>
+      </article>
+
+      <article class="chart-card habit-stats-card">
+        <div class="chart-card-heading">
+          <div>
+            <h3>Привычки по отдельности</h3>
+            <p>Выполнения за последние 7 дней</p>
+          </div>
+        </div>
+        <div class="habit-stats-list" id="habit-stats-list"></div>
+      </article>
+      <p class="stats-footnote">Статистика считается по сохранённым отметкам. Новые отметки начнут формировать историю с сегодняшнего дня.</p>
+    </section>
+
+    <footer class="page-footer">
+      <span>Последовательность важнее идеала.</span>
+      <span class="footer-dot" aria-hidden="true">●</span>
+    </footer>
+  </main>
+</body>
+</html>
