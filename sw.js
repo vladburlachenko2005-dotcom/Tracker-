@@ -1,17 +1,9 @@
-// Версию кеша меняйте при обновлении файлов приложения.
-const CACHE_NAME = "habit-tracker-pwa-v1";
+const CACHE_NAME = "my-rhythm-pwa-v4";
 const APP_FILES = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./app.js",
-  "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-512-maskable.png"
+  "./", "./index.html", "./style.css", "./app.js", "./manifest.json",
+  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png"
 ];
 
-// Устанавливаем Service Worker и сохраняем оболочку приложения.
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -20,25 +12,24 @@ self.addEventListener("install", (event) => {
   );
 });
 
-// Удаляем устаревшие кеши после обновления версии.
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith("my-rhythm-") && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
 });
 
-// Сначала пробуем сеть, а при отсутствии соединения используем кеш.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        if (response && response.status === 200 && event.request.url.startsWith(self.location.origin)) {
+        if (response && response.status === 200 &&
+            new URL(event.request.url).origin === self.location.origin) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }

@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "Мои привычки — Habit Tracker",
-  "short_name": "Привычки",
-  "description": "Простое приложение для ежедневного отслеживания привычек и прогресса.",
+  "name": "Мой ритм — привычки и продуктивность",
+  "short_name": "Мой ритм",
+  "description": "Привычки, сон, приоритеты дня, фокус-сессии и статистика.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f5f6f8",
-  "theme_color": "#f5f6f8",
+  "background_color": "#f7f7f7",
+  "theme_color": "#111111",
   "icons": [
     {
       "src": "icons/icon-192.png",

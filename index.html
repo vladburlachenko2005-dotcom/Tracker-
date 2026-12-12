@@ -2,123 +2,160 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f6f8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Личный трекер привычек, сна и продуктивности.">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Мои привычки">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Мой ритм">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <title>Мои привычки — Habit Tracker</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <title>Мой ритм — привычки и продуктивность</title>
 </head>
 <body>
   <main class="app">
-    <header class="page-header">
-      <div>
-        <p class="eyebrow">ВАШ ЕЖЕДНЕВНЫЙ РИТМ</p>
-        <h1>Мои привычки</h1>
-        <p class="date" id="current-date"></p>
-      </div>
-      <div class="header-actions">
-        <span class="connection-status" id="connection-status" aria-live="polite">● Онлайн</span>
-        <div class="header-mark" aria-hidden="true">✳</div>
-      </div>
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark">M</span><span>МОЙ РИТМ</span></a>
+      <span class="connection-status" id="connection-status">● Онлайн</span>
     </header>
 
-    <section class="progress-card" aria-labelledby="progress-title">
-      <div class="progress-top">
-        <div>
-          <p class="section-label" id="progress-title">Прогресс за сегодня</p>
-          <p class="progress-count"><span id="completed-count">0</span> <span class="muted">из</span> <span id="total-count">0</span></p>
-        </div>
-        <span class="progress-percent" id="progress-percent">0%</span>
+    <section class="intro">
+      <p class="eyebrow">ВАШ ДЕНЬ</p>
+      <h1>Мои привычки<span>.</span></h1>
+      <p class="intro-date" id="current-date"></p>
+      <p class="intro-copy">Спокойный фокус. Маленькие шаги. Устойчивый прогресс.</p>
+    </section>
+
+    <section class="overview panel">
+      <div class="section-title-row">
+        <div><p class="eyebrow">ЕЖЕДНЕВНЫЙ РИТМ</p><h2>Прогресс сегодня</h2></div>
+        <strong class="large-percent" id="progress-percent">0%</strong>
       </div>
       <div class="progress-track" id="progress-track" role="progressbar"
-           aria-label="Выполненные привычки за сегодня" aria-valuemin="0"
-           aria-valuemax="100" aria-valuenow="0">
+           aria-label="Выполнение привычек за сегодня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
-      <p class="progress-caption" id="progress-caption">Маленькие шаги складываются в большие результаты.</p>
-    </section>
-
-    <section class="habits-section" aria-labelledby="habits-title">
-      <div class="section-heading">
-        <div>
-          <p class="section-label">ВАШ СПИСОК</p>
-          <h2 id="habits-title">На сегодня</h2>
-        </div>
-        <button class="add-button" id="add-habit-button" type="button">
-          <span aria-hidden="true">＋</span> Добавить
-        </button>
-      </div>
-
-      <form class="add-form" id="add-habit-form" hidden>
-        <label class="sr-only" for="habit-input">Название привычки</label>
-        <input id="habit-input" name="habit" type="text" maxlength="60"
-               placeholder="Например, прочитать 10 страниц" autocomplete="off" required>
-        <button class="save-button" type="submit">Сохранить</button>
-        <button class="cancel-button" id="cancel-add-button" type="button" aria-label="Отмена">✕</button>
-      </form>
-
-      <ul class="habit-list" id="habit-list" aria-live="polite"></ul>
-      <div class="empty-state" id="empty-state" hidden>
-        <span class="empty-icon" aria-hidden="true">☀</span>
-        <h3>Начните с одной привычки</h3>
-        <p>Добавьте небольшое действие, которое хотите повторять каждый день.</p>
+      <div class="overview-bottom">
+        <span><strong id="completed-count">0</strong> из <strong id="total-count">0</strong> привычек выполнено</span>
+        <span id="progress-caption">Начните с одного небольшого действия.</span>
       </div>
     </section>
 
-    <section class="stats-section" aria-labelledby="stats-title">
-      <div class="section-heading stats-heading">
-        <div>
-          <p class="section-label">ВАШИ РЕЗУЛЬТАТЫ</p>
-          <h2 id="stats-title">Статистика</h2>
+    <div class="main-grid">
+      <section class="panel" aria-labelledby="habits-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ПОСТОЯНСТВО</p><h2 id="habits-title">Привычки</h2></div>
+          <button class="button button-dark small" id="add-habit-button" type="button">＋ Добавить</button>
         </div>
-        <span class="period-label">Последние 7 дней</span>
-      </div>
+        <form class="inline-form" id="add-habit-form" hidden>
+          <label class="sr-only" for="habit-input">Новая привычка</label>
+          <input id="habit-input" maxlength="60" placeholder="Например, прогулка 20 минут" required>
+          <button class="button button-dark" type="submit">Добавить</button>
+          <button class="icon-button" id="cancel-habit-button" type="button" aria-label="Отмена">×</button>
+        </form>
+        <ul class="item-list" id="habit-list" aria-live="polite"></ul>
+        <p class="empty-message" id="habits-empty" hidden>Пока нет привычек. Добавьте первую.</p>
+      </section>
 
-      <div class="stats-grid">
-        <article class="stat-card">
-          <span class="stat-label">Выполнено за неделю</span>
-          <strong class="stat-value" id="week-completed">0</strong>
-          <span class="stat-note">отметок привычек</span>
-        </article>
-        <article class="stat-card">
-          <span class="stat-label">Средний прогресс</span>
-          <strong class="stat-value" id="week-rate">0%</strong>
-          <span class="stat-note">в день за неделю</span>
-        </article>
-      </div>
+      <section class="panel" aria-labelledby="priorities-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ОСОЗНАННЫЙ ФОКУС</p><h2 id="priorities-title">Три главных дела</h2></div>
+          <span class="counter" id="priority-counter">0 / 3</span>
+        </div>
+        <p class="panel-description">Выберите до трёх результатов, которые сделают сегодняшний день успешным.</p>
+        <form class="inline-form" id="priority-form" hidden>
+          <label class="sr-only" for="priority-input">Главное дело</label>
+          <input id="priority-input" maxlength="90" placeholder="Самое важное дело..." required>
+          <button class="button button-dark" type="submit">Сохранить</button>
+          <button class="icon-button" id="cancel-priority-button" type="button" aria-label="Отмена">×</button>
+        </form>
+        <ul class="item-list" id="priority-list" aria-live="polite"></ul>
+        <button class="text-button" id="add-priority-button" type="button">＋ Добавить приоритет</button>
+        <p class="empty-message" id="priorities-empty">Пока пусто. Запишите самое важное дело.</p>
+      </section>
 
-      <article class="chart-card">
-        <div class="chart-card-heading">
-          <div>
-            <h3>Активность по дням</h3>
-            <p>Сколько привычек выполнено каждый день</p>
+      <section class="panel" aria-labelledby="sleep-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ВОССТАНОВЛЕНИЕ</p><h2 id="sleep-title">Журнал сна</h2></div>
+          <span class="tag" id="sleep-status">Нет записи</span>
+        </div>
+        <p class="panel-description">Укажите время отхода ко сну и пробуждения. Продолжительность рассчитается автоматически.</p>
+        <form id="sleep-form" class="sleep-form">
+          <div class="sleep-fields">
+            <label><span>Лёг спать</span><input id="sleep-bedtime" type="time" required></label>
+            <label><span>Проснулся</span><input id="sleep-waketime" type="time" required></label>
           </div>
-          <span class="chart-legend"><i></i> Выполнено</span>
+          <label class="field"><span>Качество сна</span>
+            <select id="sleep-quality">
+              <option value="5">5 — Отличное</option><option value="4" selected>4 — Хорошее</option>
+              <option value="3">3 — Среднее</option><option value="2">2 — Плохое</option><option value="1">1 — Очень плохое</option>
+            </select>
+          </label>
+          <label class="field"><span>Заметка о сне <small>(необязательно)</small></span>
+            <input id="sleep-note" maxlength="140" placeholder="Например, поздно лёг спать">
+          </label>
+          <button class="button button-dark full" type="submit">Сохранить запись сна</button>
+        </form>
+        <div class="sleep-result" id="sleep-result" hidden>
+          <span>Продолжительность</span><strong id="sleep-duration">—</strong><small id="sleep-result-note"></small>
         </div>
-        <div class="weekly-chart" id="weekly-chart" role="img" aria-label="График выполненных привычек за последние семь дней"></div>
-      </article>
+      </section>
 
-      <article class="chart-card habit-stats-card">
-        <div class="chart-card-heading">
-          <div>
-            <h3>Привычки по отдельности</h3>
-            <p>Выполнения за последние 7 дней</p>
-          </div>
+      <section class="panel" aria-labelledby="focus-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">ГЛУБОКАЯ РАБОТА</p><h2 id="focus-title">Фокус-сессия</h2></div>
+          <span class="tag">Pomodoro</span>
         </div>
-        <div class="habit-stats-list" id="habit-stats-list"></div>
-      </article>
-      <p class="stats-footnote">Статистика считается по сохранённым отметкам. Новые отметки начнут формировать историю с сегодняшнего дня.</p>
+        <p class="panel-description">25 минут на одну задачу. Уберите отвлечения и сосредоточьтесь на процессе.</p>
+        <div class="timer" id="focus-timer" aria-live="off">25:00</div>
+        <div class="timer-track"><div id="timer-track-fill"></div></div>
+        <div class="timer-controls">
+          <button class="button button-dark" id="timer-start-button" type="button">Начать фокус</button>
+          <button class="button button-light" id="timer-reset-button" type="button">Сбросить</button>
+        </div>
+        <p class="timer-status" id="timer-status">Одна задача за раз.</p>
+        <p class="focus-today">Сегодня завершено: <strong id="focus-today-count">0</strong> сессий · <strong id="focus-today-minutes">0</strong> мин</p>
+      </section>
+
+      <section class="panel journal-panel" aria-labelledby="journal-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">РЕФЛЕКСИЯ</p><h2 id="journal-title">Заметка дня</h2></div>
+          <span class="tag" id="journal-save-status">Автосохранение</span>
+        </div>
+        <label class="sr-only" for="daily-note">Заметка дня</label>
+        <textarea id="daily-note" rows="5" maxlength="1200"
+          placeholder="Что сегодня важно? Что получилось хорошо? Что можно улучшить завтра?"></textarea>
+        <div class="note-footer"><span>Сохраняется на этом устройстве.</span><span id="note-character-count">0 / 1200</span></div>
+      </section>
+    </div>
+
+    <section class="statistics" aria-labelledby="statistics-title">
+      <div class="section-heading-main">
+        <div><p class="eyebrow">ОБРАТНАЯ СВЯЗЬ</p><h2 id="statistics-title">Статистика за 7 дней</h2></div>
+        <span class="tag">Последняя неделя</span>
+      </div>
+      <div class="metrics-grid">
+        <article class="metric-card"><span>Средний сон</span><strong id="average-sleep">—</strong><small id="sleep-days-count">Нет записей</small></article>
+        <article class="metric-card"><span>Выполнение привычек</span><strong id="weekly-habit-rate">0%</strong><small>От всех отметок за неделю</small></article>
+        <article class="metric-card"><span>Фокус-время</span><strong id="weekly-focus-time">0 м</strong><small id="weekly-focus-count">0 завершённых сессий</small></article>
+        <article class="metric-card"><span>Главные дела</span><strong id="weekly-priority-rate">—</strong><small>Выполнено за неделю</small></article>
+      </div>
+      <div class="charts-grid">
+        <article class="chart-panel">
+          <div class="chart-heading"><div><h3>Продолжительность сна</h3><p>Часы за ночь</p></div><span>ЧАСЫ</span></div>
+          <div class="bar-chart" id="sleep-chart" role="img" aria-label="График сна за семь дней"></div>
+        </article>
+        <article class="chart-panel">
+          <div class="chart-heading"><div><h3>Выполненные привычки</h3><p>Количество за день</p></div><span>ШТ.</span></div>
+          <div class="bar-chart" id="habits-chart" role="img" aria-label="График привычек за семь дней"></div>
+        </article>
+      </div>
+      <p class="statistics-note">Статистика отражает введённые вами данные и не является медицинской оценкой сна или здоровья.</p>
     </section>
 
-    <footer class="page-footer">
-      <span>Последовательность важнее идеала.</span>
-      <span class="footer-dot" aria-hidden="true">●</span>
-    </footer>
+    <footer class="footer"><span>МЕНЬШЕ ШУМА. БОЛЬШЕ СМЫСЛА.</span><span>Ваши данные остаются на этом устройстве.</span></footer>
   </main>
 </body>
 </html>
